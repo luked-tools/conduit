@@ -412,7 +412,8 @@ body{background:var(--bg);font-family:'Inter',sans-serif;display:flex;flex-direc
 /* Canvas viewport */
 #viewport{flex:1;overflow:hidden;position:relative;cursor:grab;}
 #viewport.panning{cursor:grabbing;}
-#canvas-root{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;}
+/* Let the browser redraw the diagram at the current zoom. */
+#canvas-root{position:absolute;top:0;left:0;transform-origin:0 0;}
 .diagram{position:relative;}
 /* Grid */
 .grid-bg{position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:0.22;pointer-events:none;z-index:0;}
