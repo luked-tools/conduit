@@ -3169,6 +3169,12 @@ document.querySelector('#context-toolbar button[title="Rename title and descript
     await expect(exportedPage.locator('#zoom-hud')).toBeVisible();
     await expect(exportedPage.locator('#legend-wrap')).toBeVisible();
 
+    const zoomLabel = exportedPage.locator('#zoom-label');
+    const initialZoom = await zoomLabel.innerText();
+    await exportedPage.getByRole('button', { name: '−', exact: true }).click();
+    await expect(zoomLabel).not.toHaveText(initialZoom);
+    await expect(exportedPage.locator('#canvas-root')).toHaveCSS('will-change', 'auto');
+
     await exportedPage.close();
   });
 
